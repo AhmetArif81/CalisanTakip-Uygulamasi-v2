@@ -1,0 +1,208 @@
+/* ─── Login Sayfası Özel Stilleri ────────────────────────────────────────────── */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--background);
+}
+
+/* Arka plan yumuşak renk lekeleri */
+.login-page::before,
+.login-page::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.14;
+  animation: floatBg 10s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.login-page::before {
+  width: 480px;
+  height: 480px;
+  background: var(--primary);
+  top: -120px;
+  left: -120px;
+}
+
+.login-page::after {
+  width: 400px;
+  height: 400px;
+  background: var(--chart-4);
+  bottom: -100px;
+  right: -100px;
+  animation-delay: -5s;
+}
+
+/* Izgara arka planı */
+.login-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(hsl(0 63% 18% / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(0 63% 18% / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.dark .login-bg-grid,
+[data-theme="dark"] .login-bg-grid {
+  background-image:
+    linear-gradient(rgba(245, 245, 244, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 245, 244, 0.03) 1px, transparent 1px);
+}
+
+/* ─── Login Kutusu ───────────────────────────────────────────────────────────── */
+.login-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+}
+
+.login-box {
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 38px;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.45s ease;
+}
+
+/* ─── Logo & Başlık ──────────────────────────────────────────────────────────── */
+.login-logo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-logo-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: var(--radius-lg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-md);
+}
+
+.login-logo h1 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 4px;
+}
+
+.login-logo p {
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+
+/* ─── Form ───────────────────────────────────────────────────────────────────── */
+.login-form .form-group {
+  margin-bottom: 18px;
+}
+
+.login-form .input-wrapper {
+  position: relative;
+}
+
+.login-form .form-control {
+  font-size: 0.92rem;
+  height: 46px;
+  background: var(--background);
+  border-color: var(--input);
+  color: var(--foreground);
+}
+
+.login-form .form-control.has-toggle {
+  padding-right: 68px;
+}
+
+.login-form .form-control:focus {
+  background: var(--card);
+  border-color: var(--ring);
+}
+
+.login-form .input-toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted-foreground);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.login-form .input-toggle-password:hover {
+  color: var(--primary);
+  background: var(--muted);
+}
+
+/* Login butonu özel stili */
+.btn-login {
+  width: 100%;
+  height: 48px;
+  font-size: 0.95rem;
+  border-radius: var(--radius);
+  margin-top: 8px;
+  justify-content: center;
+}
+
+/* ─── Hata Mesajı ────────────────────────────────────────────────────────────── */
+.login-error {
+  background: rgba(153, 27, 27, 0.1);
+  border: 1px solid rgba(153, 27, 27, 0.3);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  color: var(--destructive);
+  font-size: 0.84rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  animation: slideUp 0.2s ease;
+}
+
+.dark .login-error,
+[data-theme="dark"] .login-error {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+/* ─── Animasyonlar ───────────────────────────────────────────────────────────── */
+@keyframes floatBg {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(24px, 16px) scale(1.08); }
+}
+
+/* ─── Login Header Actions (Tema Butonu Konumu) ──────────────────────────────── */
+.login-header-actions {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 50;
+}
